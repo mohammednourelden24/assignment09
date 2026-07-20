@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <!-- fontawesome -->
+    <link rel="stylesheet" href="./css/all.min.css">     
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>ContactHub</title>
+</head>
+
+<body style="background-color:#F8FAFC;position: relative;">
+    <nav class="shadow-sm" style="background-color:#EFF5FD;">
+        <div class="container-fluid ">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container">
+                    <div class="brand_icon d-flex gap-2">
+                        <i class="fa-regular fa-address-book"></i>
+                        <div class="brand_right">
+                            <h1 class="navbar-brand py-0 my-0" href="#">Contact<span style="color: #7F22FE;">Hub</span>
+                            </h1>
+                            <p class="text-black-50 text_icon hide">Smart Contact Manager</p>
+                        </div>
+                    </div>
+
+                    <div class="navbar-nav" id="navbarSupportedContent">
+                        <ul class="navbar-nav d-flex align-items-center flex-row gap-3  mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <button class="nav_btn" data-bs-toggle="modal" data-bs-target="#exampleModal">+ Add
+                                    Contact</button>
+                                <button class="nav_btn nav_btn2" data-bs-toggle="modal" data-bs-target="#exampleModal">+
+                                    Add</button>
+                            </li>
+                            <li class="nav-item hide s_icon">
+                                <a class="nav-link" href="#"><i class="fa-regular fa-bell"></i></a>
+                            </li>
+                            <li class="nav-item hide s_icon">
+                                <a class="nav-link" href="#"><i class="fa-solid fa-gear"></i></a>
+                            </li>
+                            <li class="nav-item" style="width: 40px;height: 40px;border-radius:10px;overflow: hidden;">
+                                <img class="w-100" src="./images/avatar-4.jpg" alt="avatar">
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </nav>
+    <main>
+        <div class="container py-3" style="display: flex; flex-direction: column; gap: 30px;">
+            <div class="row gy-1 ">
+                <div class=" col-6 col-lg-4 p-2">
+                    <div class=" d-flex gap-2 justify-content-start align-items-center shadowing">
+                        <i class="fa-solid fa-users con_icons" style="background-color: #1A65FE;"></i>
+                        <div class="brand_right">
+                            <p class="my-0 text-black-50" href="#">Total</p>
+                            <p id="all_contact" class="total my-0 ">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class=" col-6 col-lg-4 p-2">
+                    <div class=" d-flex gap-2 justify-content-start align-items-center shadowing">
+                        <i class="fa-solid fa-star con_icons" style="background-color: #FF7600;"></i>
+                        <div class="brand_right">
+                            <p class="my-0 text-black-50" href="#">Favorites</p>
+                            <p  class="total my-0 ">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class=" col-6 col-lg-4 p-2">
+                    <div class=" d-flex gap-2 justify-content-start align-items-center  shadowing">
+                        <i class="fa-solid fa-heart-pulse con_icons" style="background-color: #ED0025;"></i>
+                        <div class="brand_right">
+                            <p class="my-0 text-black-50" href="#">Emergency</p>
+                            <p class="total my-0 ">0</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row gy-1">
+                <div class="col-lg-9">
+                    <h2 style="font-weight: 600;">All Contacts</h2>
+                    <p>Manage and organize your <span id="all_cont">0</span> contacts</p>
+                    <div class="search position-relative">
+                        <i class="fa-solid fa-magnifying-glass position-absolute"></i>
+                        <input id="search_inp" class="search_inp" type="text" placeholder="Search by name, phone, or email...">
+                    </div>
+                    <!-- closed -->
+                    <div id="crd" class="carts">
+                        <i class="fa-solid fa-address-book mb-2"
+                            style="background-color: #edebeb;color:gray;font-size: 25px;width: 60px;height: 60px;"></i>
+                        <p class="m-0">No contacts found</p>
+                        <p class="m-0 text-black-50" class="text-black-50">Click "Add Contact" to get started</p>
+                    </div> 
+                    <div class="collection_cards pt-4">
+                        <div class="row cardt2">
+                            <!-- <div class="col-12 col-lg-6 ">
+                                <div class="border rounded-2 p-3 cardt">
+                                    <div class="top_icon d-flex gap-3 align-items-center">
+                                        <span
+                                            style="background-color: blue;border-radius: 10px;padding:15px 20px;color: white;">A</span>
+                                        <div class="">
+                                            <span>amir</span>
+                                            <div class="d-flex gap-1 align-items-center">
+                                                <i class="fa-solid fa-phone d-flex align-items-center justify-content-center"
+                                                    style="font-size: 12px;color: blue;background-color: #DBEAFE;padding: 10px;width: 15px;height: 15px;border-radius: 5px;"></i>
+                                                <span>01111111111</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="py-1">
+                                        <div class="d-flex gap-1 align-items-center">
+                                            <i class="fa-regular fa-envelope d-flex align-items-center justify-content-center"  style="font-size: 12px;color:#7F22FE;background-color:#EDE9FE;padding: 10px;width: 15px;height: 15px;border-radius: 5px;"></i>
+                                            <span>emad@gmail.com</span>
+                                        </div>
+                                    </div>
+                                  <div class="py-1">
+                                        <div class="d-flex gap-1 align-items-center">
+                                            <i class="fa-solid fa-location-dot d-flex align-items-center justify-content-center"  style="font-size: 12px;color:#009966;background-color:#D0FAE5;padding: 10px;width: 15px;height: 15px;border-radius: 5px;"></i>
+                                            <span>Alexandria</span>
+                                        </div>
+                                    </div>  
+                                    <div class="py-1">
+                                        <span style="color:#2C9B59;margin-left: 5px;font-size: 12px;background-color: #DCFCE7;padding: 5px 10px;border-radius: 5px;">friends</span>
+                                        <span style="color: #EC003F;margin-left: 5px;font-size: 12px;background-color: #FFF1F2;padding: 5px 10px;border-radius: 5px;"><i class="fa-solid fa-heart-pulse" style="color:#EC003F;"></i>Emergency</span>
+                                    </div>
+                                    <div class="footer_card pt-4">
+                                        <div class="left">
+                                           <a href=""><i class="fa-solid fa-phone d-flex align-items-center justify-content-center"  style="font-size: 12px;color:#009966;background-color:#D0FAE5;padding: 15px;width: 20px;height: 20px;border-radius: 5px;"></i></a>
+                                           <a href=""><i class="fa-regular fa-envelope d-flex align-items-center justify-content-center"  style="font-size: 12px;color:#7F22FE;background-color:#EDE9FE;padding: 15px;width: 20px;height: 20px;border-radius: 5px;"></i></a>
+                                        </div>
+                                        <div class="right">
+                                           <a href=""><i class="fa-solid fa-star d-flex align-items-center justify-content-center"  style="font-size: 12px;color:#FFB900;background-color:#FEF3C6;padding: 15px;width: 20px;height: 20px;border-radius: 5px;"></i></a>
+                                           <a href=""><i class="fa-solid fa-heart-pulse d-flex align-items-center justify-content-center"  style="font-size: 12px;color:#FF2056;background-color:#FFE4E6;padding: 15px;width: 20px;height: 20px;border-radius: 5px;"></i></a>
+                                           <i class="fa-solid card_bot_icon fa-pen d-flex align-items-center justify-content-center"  style="font-size: 12px;color:gray;padding: 15px;cursor: pointer;;width: 20px;height: 20px;border-radius: 5px;"></i>
+                                           <i class="fa-solid card_bot_icon fa-trash d-flex align-items-center justify-content-center"  style="font-size: 12px;color:gray;padding: 15px;cursor: pointer;;width: 20px;height: 20px;border-radius: 5px;"></i>
+                                        </div>
+                                        
+                                    </div> 
+
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="fav col-12">
+                        <div class="card  mb-3" style="max-width: 100%;">
+                            <div class="card-header" style="background-color: #FFFAEB;">
+                                <div class=" d-flex gap-2 justify-content-start align-items-center ">
+                                    <i class="fa-solid fa-star con_icons2" style="background-color: #FF7600;"></i>
+                                    <div>
+                                        <p class="my-0 " href="#">Favorites</p>
+                                        <p class="text-black-50 my-0" style="font-size: 10px;">Quick access to
+                                            starred contacts </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body  p-4">
+                                <p class="card-text text-black-50 d-flex align-items-center justify-content-center"
+                                    style="font-size: 14px;height: 80px;">No favorites yet</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fav col-12">
+                        <div class="card  mb-3" style="max-width: 100%;">
+                            <div class="card-header" style="background-color: #FFFAEB;">
+                                <div class=" d-flex gap-2 justify-content-start align-items-center ">
+                                    <i class="fa-solid fa-heart-pulse con_icons2"
+                                        style="background-color: #ED0025;"></i>
+                                    <div>
+                                        <p class="my-0 " href="#">Emergency</p>
+                                        <p class="text-black-50 my-0" style="font-size: 10px;">Important contacts
+                                            for urgent calls </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body  p-4">
+                                <p class="card-text text-black-50 d-flex align-items-center justify-content-center"
+                                    style="font-size: 14px;height: 80px;">No emergency contacts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- Modal -->
+    <div class="modal fade layer" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 style="font-weight: 700;" class="modal-title fs-5" id="exampleModalLabel">Add New Contact</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div
+                        style="display: flex;align-items: center;justify-content: center;flex-direction: column;gap: 7px;">
+                        <div class="modal_icon">
+                            <i class="fa-solid fa-user icon"></i>
+                        </div>
+                        <label for="files"
+                            style="background-color: #E5E7EB;border-radius: 10px;padding: 10px;font-size: 14px;">
+                            <i class="fa-regular fa-camera" style="color:gray;"></i>
+                            <span>Change Photo</span>
+                            <input id="files" type="file" style="display: none;">
+                        </label>
+                    </div>
+
+                    <div class="details mt-3">
+                        <p style="font-size: 16px;" class="m-0 p-0">Full Name <span style="color: red;">*</span></p>
+                        <input class="w-100 full_name_inp modal_inp" type="text" placeholder="Enter full name">
+                        <p id="fname" style="color: red;font-size: 14px;"></p>
+                    </div>
+                    <div class="details mt-3">
+                        <p style="font-size: 16px;" class="m-0 p-0">Phone Number <span style="color: red;">*</span></p>
+                        <input class="w-100 modal_inp phone_number_inp" type="text" placeholder="e.g., 01012345678">
+                        <p id="pnumber" style="color: red;font-size: 14px;"></p>
+                    </div>
+                    <div class="details mt-3">
+                        <p style="font-size: 16px;" class="m-0 p-0">Email Address</p>
+                        <input id="email_inp" class="w-100 modal_inp" type="email" placeholder="name@example.com">
+                    </div>
+                    <div class="details mt-3">
+                        <p style="font-size: 16px;" class="m-0 p-0"> Address</p>
+                        <input id="address_inp" class="w-100 modal_inp" type="text" placeholder="Enter address">
+                    </div>
+                    <div class="details mt-3">
+                        <p style="font-size: 16px;" class="m-0 p-0">Group</p>
+                        <select class="w-100 modal_inp" name="select_inp" id="select_inp">
+                            <option value="#">Select a group</option>
+                            <option value="Family">Family</option>
+                            <option value="Friends">Friends</option>
+                            <option value="Work">Work</option>
+                            <option value="School">School</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="details mt-3">
+                        <p style="font-size: 16px;" class="m-0 p-0"> Notes</p>
+                        <textarea class="modal_inp w-100" name="notes" id="notes"
+                            placeholder="Add notes about this contact"></textarea>
+                    </div>
+                    <div class="details mt-3 d-flex align-items-center gap-2">
+                        <input style="cursor: pointer;width: 20px;height: 20px;" id="fav" class="modal_inp"
+                            type="checkbox">
+                        <label for="fav"><i class="fa-solid fa-star" style="color: #FF7600;"></i>Favorite</label>
+                        <input style="cursor: pointer;width: 20px;height: 20px;" id="emergency" class="modal_inp"
+                            type="checkbox">
+                        <label for="emergency"> <i class="fa-solid fa-heart-pulse "
+                                style="color: #ED0025;"></i>Emergency</label>
+                    </div>
+                    <div class="btn d-flex justify-content-center align-items-center gap-3 w-100 pt-3"
+                        style="border: none;">
+                        <button type="button" class="w-100 btn btn-light " data-bs-dismiss="modal">Close</button>
+                        <button id="add_btn" type="button" class="w-100 btn btn-primary ">✔ Save Contact</button>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+  
+
+    <!-- sweet alert -->
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+     <!-- bootstrap -->
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <!-- js file -->
+    <script src="./js/js.js"></script>
+</body>
+
+</html>
